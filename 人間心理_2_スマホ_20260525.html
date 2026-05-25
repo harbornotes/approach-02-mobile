@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人間心理</title>
+  <style>
+    /* =========================================
+       CSS Custom Properties (Variables)
+       ========================================= */
+    :root {
+      /* Light Theme Colors */
+      --bg-color: #f2f5f9;
+      --text-main: #2d3748;
+      --text-sub: #4a5568;
+      --text-muted: #718096;
+      --card-bg: #ffffff;
+      
+      /* Accent Colors */
+      --primary: #ff6b81;     /* 恋愛感・特別感 */
+      --primary-light: #ffe3e8;
+      --secondary: #4a69bd;   /* 落ち着き・誠実 */
+      --secondary-light: #e6ebf7;
+      
+      /* State Colors */
+      --success: #2ecc71;
+      --success-light: #e8f8f0;
+      --warning: #f1c40f;
+      --danger: #e74c3c;
+      --danger-light: #fdedec;
+      
+      /* UI Elements */
+      --border-color: #e2e8f0;
+      --speech-bg: #f8fafc;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      
+      /* Typography */
+      --font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    }
+
+    /* Dark Theme Colors */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #1a202c;
+        --text-main: #f7fafc;
+        --text-sub: #e2e8f0;
+        --text-muted: #a0aec0;
+        --card-bg: #2d3748;
+        
+        --primary: #fb7185;
+        --primary-light: #4c1d28;
+        --secondary: #60a5fa;
+        --secondary-light: #1e3a8a;
+        
+        --success: #34d399;
+        --success-light: #064e3b;
+        --danger: #f87171;
+        --danger-light: #7f1d1d;
+        
+        --border-color: #4a5568;
+        --speech-bg: #1e293b;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* =========================================
+       Base Styles
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px;
+    }
+
+    main.container {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.3;
+    }
+
+    /* =========================================
+       Hero Section
+       ========================================= */
+    .hero {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border-top: 6px solid var(--primary);
+    }
+    .hero h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .hero p.subtitle {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .hero-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+      background: var(--bg-color);
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .hero-diagram-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .hero-diagram-item.ng { color: var(--text-muted); }
+    .hero-diagram-item.ok { color: var(--text-main); }
+    .icon-svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* =========================================
+       Card UI
+       ========================================= */
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-number {
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      padding-top: 2px;
+    }
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    /* =========================================
+       Speech Bubbles
+       ========================================= */
+    .speech-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .speech {
+      background: var(--speech-bg);
+      border-left: 4px solid var(--secondary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+    .speech.accent {
+      border-left-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .speech-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+      font-weight: normal;
+    }
+
+    /* =========================================
+       Custom Diagrams per Section
+       ========================================= */
+    
+    /* Diagram: Atmosphere Shift (Section 1) */
+    .diagram-shift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-color);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .shift-box {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .shift-box.friends { background: var(--card-bg); color: var(--text-sub); }
+    .shift-box.romance { background: var(--primary-light); color: var(--primary); }
+    .shift-arrow { margin: 0 8px; color: var(--text-muted); }
+
+    /* Diagram: Compliment Target (Section 2) */
+    .diagram-target {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .target-row {
+      display: flex;
+      align-items: stretch;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .target-label {
+      width: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-align: center;
+      background: var(--bg-color);
+    }
+    .target-content {
+      flex: 1;
+      padding: 12px;
+      background: var(--card-bg);
+      font-size: 0.9rem;
+    }
+    .target-row.advance .target-label {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Diagram: Next Time Reactions (Section 4) */
+    .reaction-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .reaction-tag {
+      background: var(--success-light);
+      color: var(--success);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Diagram: Branch (Section 6) */
+    .branch-diagram {
+      background: var(--bg-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .branch-action {
+      background: var(--card-bg);
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      border: 2px solid var(--secondary);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .branch-action::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 16px;
+      background: var(--border-color);
+    }
+    .branch-split {
+      display: flex;
+      gap: 12px;
+      position: relative;
+    }
+    .branch-split::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 25%;
+      right: 25%;
+      height: 2px;
+      background: var(--border-color);
+    }
+    .branch-path {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .branch-path::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: var(--border-color);
+    }
+    .branch-condition {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 8px;
+      min-height: 40px;
+    }
+    .branch-result {
+      width: 100%;
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .branch-result.ok { background: var(--success-light); color: var(--success); }
+    .branch-result.ng { background: var(--danger-light); color: var(--danger); }
+
+    /* =========================================
+       Flowchart (Section 7)
+       ========================================= */
+    .flowchart {
+      padding: 12px 0;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      padding-bottom: 24px;
+    }
+    .flow-step:last-child {
+      padding-bottom: 0;
+    }
+    .flow-step::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      bottom: 0;
+      left: 15px; /* 32px / 2 - 1px */
+      width: 2px;
+      background: var(--border-color);
+    }
+    .flow-step:last-child::before {
+      display: none;
+    }
+    .flow-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .flow-step:last-child .flow-icon {
+      background: var(--primary);
+      color: white;
+    }
+    .flow-content {
+      background: var(--bg-color);
+      padding: 12px 16px;
+      border-radius: 8px;
+      flex: 1;
+      font-weight: bold;
+      color: var(--text-main);
+      margin-top: -4px;
+    }
+    .flow-step:last-child .flow-content {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* =========================================
+       Conclusion
+       ========================================= */
+    .conclusion {
+      background: var(--primary);
+      color: white;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+    }
+    .conclusion p {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .conclusion strong {
+      display: block;
+      font-size: 1.4rem;
+      background: white;
+      color: var(--primary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>恋愛関係に発展させるコツ</h1>
+      <p class="subtitle">「この人は私を女性として見ている」と<br>自然に伝えること</p>
+      
+      <p class="card-desc">一番重要なのは、急な接触ではありません。</p>
+      <div class="hero-diagram">
+        <div class="hero-diagram-item ng">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          急な接触
+        </div>
+        <div class="hero-diagram-item ok">
+          <svg class="icon-svg" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          言葉・視線・間<br>次回提案
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">1</div>
+        <h2 class="card-title">友達モードを少し減らす</h2>
+      </div>
+      <p class="card-desc">
+        面白くしすぎると女性は安心しますが、恋愛の緊張感は薄れます。<br>
+        食事中ずっと笑わせるより、途中で少し落ち着くことで空気が変わります。
+      </p>
+      
+      <div class="diagram-shift">
+        <div class="shift-box friends">笑わせる<br><span style="font-size:0.75rem; font-weight:normal;">安心・友達</span></div>
+        <div class="shift-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="shift-box romance">落ち着く<br><span style="font-size:0.75rem; font-weight:normal;">緊張感・恋愛</span></div>
+      </div>
+
+      <div class="speech-group">
+        <div class="speech">
+          <span class="speech-label">空気を変える一言の例</span>
+          「〇〇さんと話してると、なんか落ち着くね。」<br>
+          「今日会えて普通に嬉しい。」<br>
+          「久しぶりに会いたいなと思ってた。」
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">2</div>
+        <h2 class="card-title">褒め方を“女性として”に少し寄せる</h2>
+      </div>
+      <p class="card-desc">
+        外見だけを褒めすぎず、雰囲気・人柄・女性らしさを褒めるのが自然です。
+      </p>
+
+      <div class="diagram-target">
+        <div class="target-row">
+          <div class="target-label">人として<br>(安全)</div>
+          <div class="target-content">
+            「そういうところ、素敵だよね。」<br>
+            「〇〇さんの落ち着いてるところ、いいなと思う。」
+          </div>
+        </div>
+        <div style="text-align:center; color:var(--text-muted); margin:-4px 0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="target-row advance">
+          <div class="target-label">女性として<br>(進める)</div>
+          <div class="target-content">
+            「今日の雰囲気、すごく似合ってるね。」<br>
+            「前から思ってたけど、〇〇さんって品があるよね。」
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">3</div>
+        <h2 class="card-title">“特別扱い”を言葉にする</h2>
+      </div>
+      <p class="card-desc">
+        おとなしい女性には、遠回しすぎると伝わりません。言葉にすることで「ただの先輩」から少し外れます。
+      </p>
+      
+      <div class="speech-group">
+        <div class="speech accent">
+          <span class="speech-label">特別感を伝える例</span>
+          「誰とでもこういう話するわけじゃないけど、〇〇さんとは話しやすい。」<br>
+          「〇〇さんとは、また会いたいなって思う。」<br>
+          「一緒にいる時間、けっこう好きなんだよね。」
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">4</div>
+        <h2 class="card-title">会っている最中に次回の種をまく</h2>
+      </div>
+      <p class="card-desc">
+        帰ってから誘うより、楽しい空気の中で言う方が強いです。
+      </p>
+
+      <div class="speech-group">
+        <div class="speech">
+          「それ、今度一緒に行こうよ。」<br>
+          「次は〇〇好きそうなお店にしよう。」<br>
+          「また近いうちにご飯行こう。」
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; font-size: 0.9rem; color: var(--text-main); font-weight:bold;">
+        相手の反応が以下ならかなり良いサイン：
+        <div class="reaction-tags">
+          <div class="reaction-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            行きたいです
+          </div>
+          <div class="reaction-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            ぜひ
+          </div>
+          <div class="reaction-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            楽しそう
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">5</div>
+        <h2 class="card-title">帰り際に恋愛の余韻を残す</h2>
+      </div>
+      <p class="card-desc">
+        帰り際は一番大事です。相手が嬉しそうなら、次につながります。
+      </p>
+
+      <div class="speech-group">
+        <div class="speech">
+          <span class="speech-label">通常の余韻</span>
+          「今日はありがとう。やっぱり〇〇さんと話すの楽しいね。また会いたいな。」
+        </div>
+        <div style="text-align:center; color:var(--primary); margin: -4px 0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="speech accent">
+          <span class="speech-label">もう少し踏み込む場合</span>
+          「今日会えて嬉しかった。正直、もう少し一緒にいたいくらいだった。」
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">6</div>
+        <h2 class="card-title">軽い接触は“確認”してから</h2>
+      </div>
+      <p class="card-desc">
+        おとなしい女性は拒否が苦手なことがあります。いきなり触るより確認した方がむしろ大人です。
+      </p>
+
+      <div class="branch-diagram">
+        <div class="branch-action">
+          「手、つないでもいい？」<br>
+          「少し近く歩いても大丈夫？」
+        </div>
+        <div class="branch-split">
+          <div class="branch-path">
+            <div class="branch-condition">嬉しそうにOK</div>
+            <div class="branch-result ok">進める</div>
+          </div>
+          <div class="branch-path">
+            <div class="branch-condition">迷う・固まる<br>笑ってごまかす</div>
+            <div class="branch-result ng">進めない</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7 (Flow) -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-number">7</div>
+        <h2 class="card-title">恋愛へ発展させる「必要な型」</h2>
+      </div>
+      
+      <div class="flowchart">
+        <div class="flow-step">
+          <div class="flow-icon">1</div>
+          <div class="flow-content">楽しく話す</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">2</div>
+          <div class="flow-content">少し落ち着いた声で褒める</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">3</div>
+          <div class="flow-content">「会えて嬉しい」「また会いたい」を言う</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">4</div>
+          <div class="flow-content">次回の約束を自然に作る</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </div>
+          <div class="flow-content">相手が前向きなら少しずつ距離を縮める</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <div class="conclusion">
+      <p>恋愛に発展させる決め手は、</p>
+      <strong>面白さより<br>“好意を逃げずに言うこと”</strong>
+    </div>
+
+  </main>
+
+</body>
+</html>
